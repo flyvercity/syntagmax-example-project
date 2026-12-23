@@ -2,6 +2,19 @@
 
 Plain-language log of changes made by the assistant, newest first.
 
+## 2026-12-23 Stop tracking .obsidian, push main and tag v1.0.0
+
+- **Commit:** 06befee (stop tracking `.obsidian`), 6f1d4e4 (explicit `strict_line_breaks`); pushed to `origin/main`
+- **Why:** Obsidian keeps per-user workspace state in `.obsidian/`, and that should not be in the repo. The example also needs to analyze and publish on a fresh CI checkout.
+- **What changed:**
+  - Added `.obsidian/` to `.gitignore` and removed the folder from the index. The files stay on disk.
+  - Set `strict_line_breaks = false` in `.syntagmax/config.toml`. Before, the value came from `.obsidian/app.json`, so a fresh checkout defaulted to strict mode.
+  - Pushed `main` to `origin`. Tag `v1.0.0` (annotated, on `77c4836`, the commit used for the impact demo) was pushed to `origin` too.
+- **Result:** In a clean clone of `6f1d4e4`, `analyze` exits 0 with "No errors found", and `publish` completes. The clone logs one warning: `integration = true` cannot find `.obsidian/app.json`, so attachment paths fall back to a vault-wide image scan.
+- **Open points:**
+  - The CI check logs the missing `app.json` warning on every run. Set `integration = false` if you do not need vault attachment resolution.
+  - `v1.0.0` points at `77c4836`, so it does not include the two housekeeping commits.
+
 ## 2026-12-23 Add source code level, tag v1.0.0, demo impact analysis
 
 - **Commit:** the commit tagged `v1.0.0` (this entry's commit; the hash is in `git log`)
