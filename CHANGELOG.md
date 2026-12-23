@@ -2,6 +2,17 @@
 
 Plain-language log of changes made by the assistant, newest first.
 
+## 2026-12-23 Merge simple-markdown-example into main, document branches
+
+- **Commit:** merge commit on `main` (see `git log`), pushed to `origin/main`
+- **Why:** You asked for the simple-markdown Verification format on `main`, and for the README to describe the branches.
+- **What changed:**
+  - Merged `simple-markdown-example` (18 test-case files in `*Tests` folders, TEST input set to `simple-markdown`).
+  - Rewrote the README error section as a branch overview: `main`, `error-examples` and `fix/unquote-derive-safety`.
+  - Local `main` had an unpushed merge of `fix/unquote-derive-safety` (`822b24a`). I did not push it. It is kept on the local branch `backup/main-with-derive-merge`, and `main` was reset to `origin/main` before the merge. The derive fix stays on its own branch for review.
+- **Result:** `analyze` exits 0 with "No errors found".
+- **Open points:** The derive fix still needs a pull request. `backup/main-with-derive-merge` exists only on this machine and can be deleted.
+
 ## 2026-12-23 Convert Verification to simple-markdown on branch simple-markdown-example
 
 - **Commit:** on branch `simple-markdown-example`, pushed for review (not on `main`); see `git log`

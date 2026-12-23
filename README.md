@@ -88,6 +88,8 @@ Inspect the sync service purge job schedule and the sync settings screen for the
 
 Impact analysis compares each child with its parent's latest git commit time, so it needs a clean worktree and commit history. The tag `v1.0.0` marks the baseline. Use a scratch clone to see a stale link without changing this repository.
 
-## Error examples
+## Branches
 
-Deliberately broken requirements are not part of this repository. See the `crash-tests` branch.
+- `main`: the clean example. `analyze` reports no errors.
+- `error-examples`: the same project with deliberately broken artifacts. `analyze` reports 7 errors and exits 1, `trace` shows a broken and an empty parent, and `impact` shows stale links. Use it to demonstrate the error reports.
+- `fix/unquote-derive-safety`: writes `derive` and `safety` without quotes, and fixes a stray `n` after the closing fences in `Architecture/` and `Verification/`. It is not merged into `main` yet.
