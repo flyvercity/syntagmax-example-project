@@ -52,8 +52,8 @@ Artifacts are Markdown paragraphs that start with a marker and end with a YAML b
 attrs:
   id: SCHED-SRS-001
   parent: CAL-STK-001
-  derive: 'no'
-  safety: 'no'
+  derive: no
+  safety: no
   alloc: Calendar Module
   status: approved
   verify: test

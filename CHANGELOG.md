@@ -2,6 +2,16 @@
 
 Plain-language log of changes made by the assistant, newest first.
 
+## 2026-12-23 Unquote derive and safety values, fix stray fence characters
+
+- **Commit:** on branch `fix/unquote-derive-safety`, pushed for review (not on `main`)
+- **Why:** The `derive` and `safety` values were written as `'no'` and `'yes'`, which made the YAML inconsistent with the rest of the example. The `Architecture` and `Verification` files also had a stray `n` after the closing fence of 29 YAML blocks, so the fence was not a plain closing fence.
+- **What changed:**
+  - Removed the single quotes from `derive` and `safety` in all SRS requirements and in the README cheatsheet (40 lines).
+  - Removed the stray `n` from the closing fences in the eight `Architecture` and `Verification` files.
+- **Result:** `syntagmax analyze` exits 0 with "No errors found". The working tree has no stray fence lines.
+- **Open points:** None.
+
 ## 2026-12-23 Stop tracking .obsidian, push main and tag v1.0.0
 
 - **Commit:** 06befee (stop tracking `.obsidian`), 6f1d4e4 (explicit `strict_line_breaks`); pushed to `origin/main`

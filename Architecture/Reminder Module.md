@@ -14,7 +14,7 @@ attrs:
     - SCHED-SRS-015
   component: Reminder Module
   status: approved
-```n
+```
 ## ARCH-REM-002 Notification action handler
 
 [ARCH] The notification action handler **shall** attach the Snooze and Dismiss actions to every delivered notification and re-register a snoozed reminder with the configured interval.
@@ -25,7 +25,7 @@ attrs:
     - SCHED-SRS-010
   component: Reminder Module
   status: approved
-```n
+```
 ## ARCH-REM-003 Permission manager
 
 [ARCH] The permission manager **shall** request notification permission when the first reminder is created, and **shall** expose a denied state that the interface renders as a banner linking to the device settings.
@@ -36,4 +36,4 @@ attrs:
     - SCHED-SRS-016
   component: Reminder Module
   status: approved
-```n
+```
