@@ -2,26 +2,28 @@
 
 Plain-language log of changes made by the assistant, newest first.
 
-## 2026-12-23 Add deliberate error examples on branch error-examples
+## 2026-12-23 Merge simple-markdown-example into main, document branches
 
-- **Commit:** on branch `error-examples`, pushed for review (not on `main`); see `git log`
-- **Why:** You asked for errors that show in the analyze, trace and impact reports. The error cases stay off `main`, as the earlier request asked.
+- **Commit:** merge commit on `main` (see `git log`), pushed to `origin/main`
+- **Why:** You asked for the simple-markdown Verification format on `main`, and for the README to describe the branches.
 - **What changed:**
-  - Added `Architecture/Error examples.md`, `Verification/Error examples.md` and `2.1.4 Error examples.md`.
-  - The errors: an unknown status value, a missing mandatory trace, a duplicate ID, a missing `component`, an unknown parent reference and an invalid `method`.
-  - Updated the README error section to list them.
-- **Result:** `analyze` reports 7 errors and exits 1. Trace shows the broken parent and the empty parent. Impact reports 4 outdated SRC links. Those outdated links come from the derive and fence fix on `fix/unquote-derive-safety`, which changed ARCH files after the SRC blocks were committed. They are real stale links under the rules.
-- **Open points:** Impact analysis needs a clean worktree, so this branch is committed before the report is run.
+  - Merged `simple-markdown-example` (18 test-case files in `*Tests` folders, TEST input set to `simple-markdown`).
+  - Rewrote the README error section as a branch overview: `main`, `error-examples` and `fix/unquote-derive-safety`.
+  - Local `main` had an unpushed merge of `fix/unquote-derive-safety` (`822b24a`). I did not push it. It is kept on the local branch `backup/main-with-derive-merge`, and `main` was reset to `origin/main` before the merge. The derive fix stays on its own branch for review.
+- **Result:** `analyze` exits 0 with "No errors found".
+- **Open points:** The derive fix still needs a pull request. `backup/main-with-derive-merge` exists only on this machine and can be deleted.
 
-## 2026-12-23 Unquote derive and safety values, fix stray fence characters
+## 2026-12-23 Convert Verification to simple-markdown on branch simple-markdown-example
 
-- **Commit:** on branch `fix/unquote-derive-safety`, pushed for review (not on `main`)
-- **Why:** The `derive` and `safety` values were written as `'no'` and `'yes'`, which made the YAML inconsistent with the rest of the example. The `Architecture` and `Verification` files also had a stray `n` after the closing fence of 29 YAML blocks, so the fence was not a plain closing fence.
+- **Commit:** on branch `simple-markdown-example`, pushed for review (not on `main`); see `git log`
+- **Why:** You asked for a simple-markdown example with frontmatter. Each test case becomes one file, which shows the one-file-one-artifact model.
 - **What changed:**
-  - Removed the single quotes from `derive` and `safety` in all SRS requirements and in the README cheatsheet (40 lines).
-  - Removed the stray `n` from the closing fences in the eight `Architecture` and `Verification` files.
-- **Result:** `syntagmax analyze` exits 0 with "No errors found". The working tree has no stray fence lines.
-- **Open points:** None.
+  - Replaced the four Obsidian files in `Verification/` with 18 files, one per test case, in four folders named `*Tests`: `Calendar Tests`, `Task Tests`, `Reminder Tests` and `Search Security and Retention Tests`.
+  - Each file has `id`, `parent`, `method` and `status` in frontmatter, and the procedure as the body.
+  - Set the TEST input to `driver = "simple-markdown"` in `.syntagmax/config.toml`.
+  - Documented the format in `README.md`.
+- **Result:** `analyze` exits 0 with "No errors found". Trace lists 19 TEST rows, including two rows for `TC-SEC-003`, which has two parents. Publish renders 18 test sections.
+- **Open points:** The branch is based on `main`. It does not include the error examples or the derive fix.
 
 ## 2026-12-23 Stop tracking .obsidian, push main and tag v1.0.0
 
