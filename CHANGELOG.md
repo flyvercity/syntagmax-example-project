@@ -10,6 +10,7 @@ Plain-language log of changes made by the assistant, newest first.
   - Added `src/recurrence.py`, `src/reminders.py` and `src/tasks.py`. Four SRC blocks implement the recurrence engine, the reminder trigger and snooze logic, and the task and list repository.
   - Added the `SRC` artifact type and `trace from SRC to ARCH is mandatory` to `.syntagmax/project.syntagmax`, with a `src` input in `.syntagmax/config.toml`.
   - Added a publish table for SRC blocks in `.syntagmax/publish.yaml`.
+  - Added `via timestamp` to every trace rule. Without it, impact analysis never marks a link as stale. The grammar takes `via` before the `if` condition.
   - Updated `README.md` with the source level and the impact analysis demo.
 - **Result:** `syntagmax analyze` exits 0 with "No errors found". `trace --child SRC --parent ARCH` returns four rows. The three modules compile and their functions return the values their docstrings describe.
 - **Open points:**

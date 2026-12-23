@@ -44,7 +44,7 @@ artifact SRC:
     attribute contents is mandatory string
     attribute parent is mandatory multiple reference to parent
 
-trace from SRS to STK is mandatory if not derive
-trace from ARCH to SRS is mandatory
-trace from SRC to ARCH is mandatory
-trace from TEST to SRS is mandatory
+trace from SRS to STK is mandatory via timestamp if not derive
+trace from ARCH to SRS is mandatory via timestamp
+trace from SRC to ARCH is mandatory via timestamp
+trace from TEST to SRS is mandatory via timestamp
