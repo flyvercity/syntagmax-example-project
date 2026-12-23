@@ -2,6 +2,18 @@
 
 Plain-language log of changes made by the assistant, newest first.
 
+## 2026-12-23 Convert Verification to simple-markdown on branch simple-markdown-example
+
+- **Commit:** on branch `simple-markdown-example`, pushed for review (not on `main`); see `git log`
+- **Why:** You asked for a simple-markdown example with frontmatter. Each test case becomes one file, which shows the one-file-one-artifact model.
+- **What changed:**
+  - Replaced the four Obsidian files in `Verification/` with 18 files, one per test case, in four folders named `*Tests`: `Calendar Tests`, `Task Tests`, `Reminder Tests` and `Search Security and Retention Tests`.
+  - Each file has `id`, `parent`, `method` and `status` in frontmatter, and the procedure as the body.
+  - Set the TEST input to `driver = "simple-markdown"` in `.syntagmax/config.toml`.
+  - Documented the format in `README.md`.
+- **Result:** `analyze` exits 0 with "No errors found". Trace lists 19 TEST rows, including two rows for `TC-SEC-003`, which has two parents. Publish renders 18 test sections.
+- **Open points:** The branch is based on `main`. It does not include the error examples or the derive fix.
+
 ## 2026-12-23 Stop tracking .obsidian, push main and tag v1.0.0
 
 - **Commit:** 06befee (stop tracking `.obsidian`), 6f1d4e4 (explicit `strict_line_breaks`); pushed to `origin/main`

@@ -24,7 +24,7 @@ atype = "ARCH"
 [[input]]
 name = "TEST"
 dir = "Verification"
-driver = "obsidian"
+driver = "simple-markdown"
 atype = "TEST"
 
 [[input]]

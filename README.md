@@ -9,7 +9,7 @@ STK  Stakeholder needs          Stakeholder Requirements/   [STK]   17 needs
  └─ SRS  System requirements    Personal Scheduler App/     [REQ]   19 requirements (18 traced, 1 derived)
      ├─ ARCH  Design elements   Architecture/               [ARCH]  11 elements
      │   └─ SRC  Source code    src/                        [SRC]   4 blocks in 3 modules
-     └─ TEST  Verification      Verification/               [TEST]  18 test cases
+     └─ TEST  Verification      Verification/*Tests/        [TEST]  18 test cases, one file each
 ```
 
 Each artifact links to its parent through the `parent` attribute. The rules are in `.syntagmax/project.syntagmax`:
@@ -61,6 +61,23 @@ attrs:
 ````
 
 Markers `[COM]`, `[DES]`, `[RATIO]`, `[COMMENT]` add commentary that `publish` renders. See the Syntagmax [Obsidian driver reference](https://github.com/flyvercity/syntagmax/blob/main/docs/reference/obsidian.md) and [metamodel reference](https://github.com/flyvercity/syntagmax/blob/main/docs/reference/metamodel.md).
+
+## Test case files (simple-markdown)
+
+Test cases use the `simple-markdown` driver. Each file holds one test case: the attributes go in frontmatter, and the procedure is the body. The files sit in folders whose names end in `Tests`, such as `Verification/Calendar Tests/`. The driver takes the ID from the `id` key, or from the file name if that key is absent.
+
+```markdown
+---
+id: TC-SEC-003
+parent:
+  - SCHED-SRS-017
+  - SCHED-SRS-018
+method: inspection
+status: planned
+---
+
+Inspect the sync service purge job schedule and the sync settings screen for the retention notice.
+```
 
 ## Continuous integration
 
