@@ -73,4 +73,8 @@ Impact analysis compares each child with its parent's latest git commit time, so
 
 ## Error examples
 
-Deliberately broken requirements are not part of this repository. See the `crash-tests` branch.
+Deliberately broken artifacts are not on `main`. The branch `error-examples` adds them, so the reports show errors:
+
+- `analyze`: an unknown `status` value (`SCHED-SRS-020`), a missing mandatory trace (`SCHED-SRS-021`), a duplicate ID (`SCHED-SRS-001`), a missing `component` (`ARCH-CAL-098`) and an invalid `method` (`TC-ERR-001`). It exits 1.
+- `trace`: a broken parent reference to `SCHED-SRS-999` from `ARCH-CAL-099`, and an empty parent on `SCHED-SRS-021`.
+- `impact`: stale links that follow from the commit history.

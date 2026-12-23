@@ -2,6 +2,17 @@
 
 Plain-language log of changes made by the assistant, newest first.
 
+## 2026-12-23 Add deliberate error examples on branch error-examples
+
+- **Commit:** on branch `error-examples`, pushed for review (not on `main`); see `git log`
+- **Why:** You asked for errors that show in the analyze, trace and impact reports. The error cases stay off `main`, as the earlier request asked.
+- **What changed:**
+  - Added `Architecture/Error examples.md`, `Verification/Error examples.md` and `2.1.4 Error examples.md`.
+  - The errors: an unknown status value, a missing mandatory trace, a duplicate ID, a missing `component`, an unknown parent reference and an invalid `method`.
+  - Updated the README error section to list them.
+- **Result:** `analyze` reports 7 errors and exits 1. Trace shows the broken parent and the empty parent. Impact reports 4 outdated SRC links. Those outdated links come from the derive and fence fix on `fix/unquote-derive-safety`, which changed ARCH files after the SRC blocks were committed. They are real stale links under the rules.
+- **Open points:** Impact analysis needs a clean worktree, so this branch is committed before the report is run.
+
 ## 2026-12-23 Unquote derive and safety values, fix stray fence characters
 
 - **Commit:** on branch `fix/unquote-derive-safety`, pushed for review (not on `main`)
