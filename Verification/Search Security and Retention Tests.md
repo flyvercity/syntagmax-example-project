@@ -12,7 +12,7 @@ attrs:
     - SCHED-SRS-012
   method: test
   status: planned
-```n
+```
 ## TC-SEC-001
 
 [TEST] Review the database encryption design and attempt to open the database file without credentials.
@@ -23,7 +23,7 @@ attrs:
     - SCHED-SRS-013
   method: analysis
   status: planned
-```n
+```
 ## TC-SEC-002
 
 [TEST] Review the sync protocol and capture its traffic to confirm that the service receives ciphertext only and that the Argon2id parameters meet the minimum.
@@ -34,7 +34,7 @@ attrs:
     - SCHED-SRS-014
   method: analysis
   status: planned
-```n
+```
 ## TC-SEC-003
 
 [TEST] Inspect the sync service purge job schedule and the sync settings screen for the retention notice.
@@ -46,4 +46,4 @@ attrs:
     - SCHED-SRS-018
   method: inspection
   status: planned
-```n
+```

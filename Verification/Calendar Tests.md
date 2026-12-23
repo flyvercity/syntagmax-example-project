@@ -12,7 +12,7 @@ attrs:
     - SCHED-SRS-001
   method: test
   status: planned
-```n
+```
 ## TC-CAL-002
 
 [TEST] Create an event with only a title and a start time, then create one with all optional fields, and check that both are stored.
@@ -23,7 +23,7 @@ attrs:
     - SCHED-SRS-002
   method: test
   status: planned
-```n
+```
 ## TC-CAL-003
 
 [TEST] Create DAILY, WEEKLY, MONTHLY and YEARLY events with UNTIL and COUNT, and check that the displayed instances match the rule.
@@ -34,7 +34,7 @@ attrs:
     - SCHED-SRS-003
   method: test
   status: planned
-```n
+```
 ## TC-CAL-004
 
 [TEST] Import an .ics file twice and check that the second import creates no duplicate events. Export the calendar and re-import it in a third-party tool.
@@ -45,7 +45,7 @@ attrs:
     - SCHED-SRS-004
   method: test
   status: planned
-```n
+```
 ## TC-CAL-005
 
 [TEST] On the reference device, navigate between months 100 times and check that the 95th percentile of rendering time is below 300 ms.
@@ -56,4 +56,4 @@ attrs:
     - SCHED-SRS-011
   method: test
   status: planned
-```n
+```

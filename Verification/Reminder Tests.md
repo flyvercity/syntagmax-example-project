@@ -12,7 +12,7 @@ attrs:
     - SCHED-SRS-008
   method: test
   status: planned
-```n
+```
 ## TC-REM-002
 
 [TEST] On each mobile and desktop platform, close the application and check that the reminder notification is delivered at the scheduled time.
@@ -23,7 +23,7 @@ attrs:
     - SCHED-SRS-009
   method: demonstration
   status: planned
-```n
+```
 ## TC-REM-003
 
 [TEST] Snooze a notification with each interval, dismiss another, and check that the default snooze interval setting is applied.
@@ -34,7 +34,7 @@ attrs:
     - SCHED-SRS-010
   method: test
   status: planned
-```n
+```
 ## TC-REM-004
 
 [TEST] Deny notification permission on a fresh install, check that the banner links to device settings and that all other functions work.
@@ -45,7 +45,7 @@ attrs:
     - SCHED-SRS-016
   method: demonstration
   status: planned
-```n
+```
 ## TC-REM-005
 
 [TEST] Measure idle memory on the reference mobile device for one hour and check that it stays below 50 MB with no persistent background process.
@@ -56,4 +56,4 @@ attrs:
     - SCHED-SRS-015
   method: test
   status: planned
-```n
+```
