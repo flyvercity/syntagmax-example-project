@@ -82,6 +82,14 @@ render:
       attributes:
         - contents:
             alias: "Procedure"
+  SRC:
+    - type: table
+      spacer: 2
+      attributes:
+        - id:
+            alias: "ID"
+        - parent:
+            alias: "Implements"
   COM:
     - type: text
       mode: inline

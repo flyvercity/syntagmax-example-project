@@ -2,9 +2,23 @@
 
 Plain-language log of changes made by the assistant, newest first.
 
+## 2026-12-23 Add source code level, tag v1.0.0, demo impact analysis
+
+- **Commit:** the commit tagged `v1.0.0` (this entry's commit; the hash is in `git log`)
+- **Why:** The example needed the code level so that SRC artifacts can show the full chain down to implementation. Tagging gives impact analysis a baseline.
+- **What changed:**
+  - Added `src/recurrence.py`, `src/reminders.py` and `src/tasks.py`. Four SRC blocks implement the recurrence engine, the reminder trigger and snooze logic, and the task and list repository.
+  - Added the `SRC` artifact type and `trace from SRC to ARCH is mandatory` to `.syntagmax/project.syntagmax`, with a `src` input in `.syntagmax/config.toml`.
+  - Added a publish table for SRC blocks in `.syntagmax/publish.yaml`.
+  - Updated `README.md` with the source level and the impact analysis demo.
+- **Result:** `syntagmax analyze` exits 0 with "No errors found". `trace --child SRC --parent ARCH` returns four rows. The three modules compile and their functions return the values their docstrings describe.
+- **Open points:**
+  - The source code is a minimal illustration. It has no tests.
+  - The tag exists only locally. Nothing has been pushed.
+
 ## 2026-12-23 Remove error cases and grow into a four-level example
 
-- **Commit:** not committed yet
+- **Commit:** a736f1b
 - **Why:** The repository should be a clean, fully working example of Syntagmax. It held deliberate error cases and only one level of requirements, so tracing, impact and coverage could not be shown.
 - **What changed:**
   - Removed `3 Test examples` (empty ids, a broken formula, `id: TBD`) and the filler file `2.1.0 content.md`.

@@ -38,6 +38,13 @@ artifact TEST:
     attribute method is mandatory enum [test, analysis, inspection, demonstration]
     attribute status is mandatory enum [planned, ready]
 
+# Level 4. Source code
+artifact SRC:
+    id is string
+    attribute contents is mandatory string
+    attribute parent is mandatory multiple reference to parent
+
 trace from SRS to STK is mandatory if not derive
 trace from ARCH to SRS is mandatory
+trace from SRC to ARCH is mandatory
 trace from TEST to SRS is mandatory

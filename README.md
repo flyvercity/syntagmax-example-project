@@ -8,13 +8,17 @@ A complete, error-free example of a [Syntagmax](https://github.com/flyvercity/sy
 STK  Stakeholder needs          Stakeholder Requirements/   [STK]   17 needs
  └─ SRS  System requirements    Personal Scheduler App/     [REQ]   19 requirements (18 traced, 1 derived)
      ├─ ARCH  Design elements   Architecture/               [ARCH]  11 elements
+     │   └─ SRC  Source code    src/                        [SRC]   4 blocks in 3 modules
      └─ TEST  Verification      Verification/               [TEST]  18 test cases
 ```
 
 Each artifact links to its parent through the `parent` attribute. The rules are in `.syntagmax/project.syntagmax`:
 
 - every SRS traces to an STK unless it is `derive: 'no'` (`SCHED-SRS-019` is derived and has no parent);
-- every ARCH and every TEST traces to at least one SRS.
+- every ARCH and every TEST traces to at least one SRS;
+- every SRC block traces to an ARCH element.
+
+Source blocks use the text driver: `# [< id=SRC-CAL-001 parent=ARCH-CAL-002 >>>` ... `# >]` in the Python files under `src/`.
 
 Inputs are declared in `.syntagmax/config.toml`. Obsidian users get clickable links such as `[[Stakeholder Requirements#CAL-STK-001|CAL-STK-001]]` from SRS to STK.
 
@@ -28,6 +32,7 @@ syntagmax analyze impact                             # suspicious links, needs g
 syntagmax trace --child SRS  --parent STK            # SRS -> STK matrix (CSV)
 syntagmax trace --child ARCH --parent SRS
 syntagmax trace --child TEST --parent SRS
+syntagmax trace --child SRC  --parent ARCH
 syntagmax publish --all --single                     # one Markdown document
 syntagmax --no-git analyze                           # skip git history, faster
 ```
@@ -61,6 +66,10 @@ Markers `[COM]`, `[DES]`, `[RATIO]`, `[COMMENT]` add commentary that `publish` r
 
 - GitHub: `.github/workflows/syntagmax-analyze.yml` runs on push to `main` and on pull requests, and `syntagmax-publish.yml` is manual.
 - GitLab: `.gitlab-ci.yml` runs analyze on merge requests and the default branch, and publish from the web.
+
+## Impact analysis demo
+
+Impact analysis compares each child with its parent's latest git commit time, so it needs a clean worktree and commit history. The tag `v1.0.0` marks the baseline. Use a scratch clone to see a stale link without changing this repository.
 
 ## Error examples
 
