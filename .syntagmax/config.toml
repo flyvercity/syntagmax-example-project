@@ -35,7 +35,7 @@ atype = "SRC"
 
 [drivers.obsidian]
 integration = true
-strict_line_breaks = "auto"
+strict_line_breaks = false
 exclude_elements = [
   {name = "tags", mode = "string-on-start"},
 ]
