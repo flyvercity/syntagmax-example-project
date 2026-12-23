@@ -1,15 +1,43 @@
-# Example scheduler app
+# Example scheduler app: stakeholder needs -> system requirements -> design -> verification
+
+# Level 1. Stakeholder needs
+artifact STK:
+    id is string
+    attribute contents is mandatory string
+    attribute stakeholder is mandatory multiple enum [professional, student, freelancer, general]
+
+# Level 2. System requirements
 artifact SRS:
     id is string as SCHED-{atype}-{num:3}
     attribute contents is mandatory string
-    attribute parent is mandatory multiple reference to parent if not derive
+    attribute parent is optional multiple reference to parent
     attribute func is optional string
     attribute safety is mandatory boolean [true: "yes", false: "no"]
     attribute derive is optional boolean [true: "Yes", false: "No"]
     attribute alloc is mandatory multiple string
+    attribute status is mandatory enum [TBD, draft, approved]
+    attribute verify is mandatory enum [test, analysis, inspection, demonstration]
     attribute doors-id is optional string
     attribute comment is optional string
     attribute ratio is optional string
     attribute links is optional string
 
+# Level 3. Design
+artifact ARCH:
+    id is string
+    attribute contents is mandatory string
+    attribute parent is mandatory multiple reference to parent
+    attribute component is mandatory string
+    attribute status is mandatory enum [TBD, draft, approved]
 
+# Level 3. Verification
+artifact TEST:
+    id is string
+    attribute contents is mandatory string
+    attribute parent is mandatory multiple reference to parent
+    attribute method is mandatory enum [test, analysis, inspection, demonstration]
+    attribute status is mandatory enum [planned, ready]
+
+trace from SRS to STK is mandatory if not derive
+trace from ARCH to SRS is mandatory
+trace from TEST to SRS is mandatory

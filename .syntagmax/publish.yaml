@@ -35,6 +35,53 @@ render:
             alias: "Rationale"
         - COMMENT:
             alias: "Comment"
+  STK:
+    - type: table
+      spacer: 2
+      attributes:
+        - id:
+            alias: "ID"
+        - stakeholder:
+            alias: "Stakeholder"
+    - type: text
+      mode: block
+      attributes:
+        - contents:
+            alias: "Need"
+  ARCH:
+    - type: table
+      spacer: 2
+      attributes:
+        - id:
+            alias: "ID"
+        - parent:
+            alias: "Implements"
+        - component:
+            alias: "Component"
+        - status:
+            alias: "Status"
+    - type: text
+      mode: block
+      attributes:
+        - contents:
+            alias: "Design"
+  TEST:
+    - type: table
+      spacer: 2
+      attributes:
+        - id:
+            alias: "ID"
+        - parent:
+            alias: "Verifies"
+        - method:
+            alias: "Method"
+        - status:
+            alias: "Status"
+    - type: text
+      mode: block
+      attributes:
+        - contents:
+            alias: "Procedure"
   COM:
     - type: text
       mode: inline

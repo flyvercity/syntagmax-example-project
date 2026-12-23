@@ -1,6 +1,9 @@
 name: Syntagmax Analyze
 
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -13,6 +16,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Install uv
         uses: astral-sh/setup-uv@v8.3.2
@@ -25,10 +30,20 @@ jobs:
 
       - name: Run Analyze
         run: |
-          syntagmax analyze
+          syntagmax --render-tree analyze
+
+      - name: Export traceability matrices
+        if: always()
+        run: |
+          syntagmax trace --child SRS --parent STK --output .syntagmax/outputs/trace-srs-stk.csv
+          syntagmax trace --child ARCH --parent SRS --output .syntagmax/outputs/trace-arch-srs.csv
+          syntagmax trace --child TEST --parent SRS --output .syntagmax/outputs/trace-test-srs.csv
 
       - name: Upload Report Artifact
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: syntagmax-report
-          path: .syntagmax/reports/report.md
+          path: |
+            .syntagmax/outputs/report.md
+            .syntagmax/outputs/trace-*.csv

@@ -2,12 +2,30 @@ publish = "publish.yaml"
 language="en"
 
 [[input]]
+name = "STK"
+dir = "Stakeholder Requirements"
+driver = "obsidian"
+atype = "STK"
+
+[[input]]
 name = "SCHED"
 dir = "Personal Scheduler App"
 driver = "obsidian"
 atype = "SRS"
 marker = "REQ"
 markers = ["COM", "DES", "TABLE", "FIG"]
+
+[[input]]
+name = "ARCH"
+dir = "Architecture"
+driver = "obsidian"
+atype = "ARCH"
+
+[[input]]
+name = "TEST"
+dir = "Verification"
+driver = "obsidian"
+atype = "TEST"
 
 [drivers.obsidian]
 integration = true
@@ -18,7 +36,7 @@ exclude_elements = [
 
 [metrics]
 enabled = true
-requirement_type = "REQ"
+requirement_type = "SRS"
 status_field = "status"
 verify_field = "verify"
 tbd_marker = "TBD"
